@@ -1,230 +1,862 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Détails des produits - Dieu Fera Quincaillerie</title>
+    <meta
+      name="description"
+      content="Découvrez les produits et matériaux de construction disponibles chez Dieu Fera Quincaillerie."
+    />
+    <meta
+      name="keywords"
+      content="quincaillerie, ciment, fer à béton, bois, tôles, fil galvanisé, Bénin"
+    />
 
-<head>
-  <meta charset="utf-8">
-  <meta content="width=device-width, initial-scale=1.0" name="viewport">
-  <title>Service Details - Logis Bootstrap Template</title>
-  <meta name="description" content="">
-  <meta name="keywords" content="">
+    <link href="assets/img/favicon.png" rel="icon" />
+    <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon" />
 
-  <!-- Favicons -->
-  <link href="assets/img/favicon.png" rel="icon">
-  <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&family=Poppins:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
 
-  <!-- Fonts -->
-  <link href="https://fonts.googleapis.com" rel="preconnect">
-  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+    <link
+      href="assets/vendor/bootstrap/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="assets/vendor/bootstrap-icons/bootstrap-icons.css"
+      rel="stylesheet"
+    />
+    <link href="assets/vendor/aos/aos.css" rel="stylesheet" />
+    <link
+      href="assets/vendor/fontawesome-free/css/all.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="assets/vendor/glightbox/css/glightbox.min.css"
+      rel="stylesheet"
+    />
+    <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet" />
+    <link href="assets/css/main.css" rel="stylesheet" />
 
-  <!-- Vendor CSS Files -->
-  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
-  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
-  <link href="assets/vendor/aos/aos.css" rel="stylesheet">
-  <link href="assets/vendor/fontawesome-free/css/all.min.css" rel="stylesheet">
-  <link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
-  <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
+    <style>
+      /* Sélecteur des types / formats de chaque produit */
+      .product-types {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+        gap: 12px;
+        margin: 18px 0 24px;
+      }
+      .product-type-btn {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 7px;
+        width: 100%;
+        min-height: 86px;
+        padding: 14px;
+        text-align: left;
+        color: #333;
+        background: #fff;
+        border: 1px solid #e4e7ec;
+        border-radius: 9px;
+        transition: 0.2s ease;
+      }
+      .product-type-btn i {
+        color: var(--accent-color, #feb900);
+        font-size: 20px;
+      }
+      .product-type-btn span {
+        font-size: 14px;
+        font-weight: 600;
+        line-height: 1.4;
+      }
+      .product-type-btn:hover,
+      .product-type-btn.active {
+        border-color: var(--accent-color, #feb900);
+        background: #fffaf0;
+        transform: translateY(-2px);
+      }
+      .product-type-btn.active {
+        box-shadow: 0 0 0 2px rgba(254, 185, 0, 0.12);
+      }
+      .product-type-heading {
+        margin: 8px 0 0;
+        font-size: 17px;
+        font-weight: 700;
+      }
+      .product-type-hint {
+        margin: 5px 0 0;
+        color: #777;
+        font-size: 13px;
+      }
+      .services-img {
+        display: block;
+        width: 100%;
+        height: 390px;
+        object-fit: contain;
+        background: #f7f7f7;
+        border-radius: 10px;
+      }
+      #detail-description {
+        line-height: 1.8;
+      }
+      #detail-variants {
+        padding-left: 0;
+        list-style: none;
+      }
+      #detail-variants li {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        margin-bottom: 10px;
+        line-height: 1.6;
+      }
+      #detail-variants li i {
+        margin-top: 4px;
+        color: var(--accent-color, #feb900);
+      }
+      .product-detail-label {
+        display: inline-block;
+        margin-bottom: 8px;
+        padding: 5px 10px;
+        color: #775600;
+        background: #fff4d6;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 700;
+      }
+      @media (max-width: 575px) {
+        .services-img {
+          height: 260px;
+        }
+        .product-types {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 8px;
+        }
+        .product-type-btn {
+          min-height: 78px;
+          padding: 11px;
+        }
+      }
+    </style>
+  </head>
 
-  <!-- Main CSS File -->
-  <link href="assets/css/main.css" rel="stylesheet">
+  <body class="service-details-page">
+    <header id="header" class="header fixed-top bg-red">
+      <div class="header-contact-bar">
+        <div
+          class="container-fluid container-xl d-flex justify-content-between align-items-center"
+        >
+          <div class="header-contact-info d-flex">
+            <span>
+              <i class="bi bi-telephone" aria-hidden="true"></i> +229 01 97 08
+              10 09
+            </span>
+            <a href="mailto:dieufera@gmail.com">
+              <i class="bi bi-envelope" aria-hidden="true"> </i>
+              dieufera@gmail.com
+            </a>
+          </div>
+          <div
+            class="header-social-icons social-links m-2 d-flex align-items-center"
+          >
+            <a
+              href="https://wa.me/2290197081009"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="WhatsApp"
+              ><i class="bi bi-whatsapp"></i
+            ></a>
+            <a href="#"><i class="bi bi-facebook"></i></a>
+            <a href="#"><i class="bi bi-instagram"></i></a>
+            <a href="#"><i class="bi bi-linkedin"></i></a>
+          </div>
+        </div>
+      </div>
+      <div
+        class="container-fluid container-xl position-relative d-flex align-items-center"
+      >
+        <a href="index.html" class="logo d-flex align-items-center me-auto">
+          <h1 class="sitename">
+            <span
+              style="display: flex; flex-direction: column; line-height: 1.05"
+            >
+              <span style="font-weight: 700; letter-spacing: 0.2px"
+                >DIEU FERA</span
+              >
+              <span
+                style="
+                  margin-top: 4px;
+                  color: #e8a317;
+                  font-size: 14px;
+                  font-weight: 700;
+                  letter-spacing: 2.4px;
+                  text-transform: uppercase;
+                "
+                >Quincaillerie</span
+              >
+            </span>
+          </h1>
+        </a>
 
-  <!-- =======================================================
-  * Template Name: Logis
-  * Template URL: https://bootstrapmade.com/logis-bootstrap-logistics-website-template/
-  * Updated: Nov 20 2026 with Bootstrap v5.3.9
-  * Author: BootstrapMade.com
-  * License: https://bootstrapmade.com/license/
-  ======================================================== -->
-</head>
-
-<body class="service-details-page">
-
-  <header id="header" class="header d-flex align-items-center fixed-top">
-    <div class="container-fluid container-xl position-relative d-flex align-items-center">
-
-      <a href="index.html" class="logo d-flex align-items-center me-auto">
-        <!-- Uncomment the line below if you also wish to use an image logo -->
-        <!-- <img src="assets/img/logo.png" alt=""> -->
-        <h1 class="sitename">Logis</h1>
-      </a>
-
-      <nav id="navmenu" class="navmenu">
-        <ul>
-          <li><a href="index.html">Home<br></a></li>
-          <li><a href="about.html">About</a></li>
-          <li><a href="services.html">Services</a></li>
-          <li><a href="pricing.html">Pricing</a></li>
-          <li class="dropdown"><a href="#"><span>Dropdown</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
-            <ul>
-              <li><a href="#">Dropdown 1</a></li>
-              <li class="dropdown"><a href="#"><span>Deep Dropdown</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
-                <ul>
-                  <li><a href="#">Deep Dropdown 1</a></li>
-                  <li><a href="#">Deep Dropdown 2</a></li>
-                  <li><a href="#">Deep Dropdown 3</a></li>
-                  <li><a href="#">Deep Dropdown 4</a></li>
-                  <li><a href="#">Deep Dropdown 5</a></li>
-                </ul>
-              </li>
-              <li><a href="#">Dropdown 2</a></li>
-              <li><a href="#">Dropdown 3</a></li>
-              <li><a href="#">Dropdown 4</a></li>
-            </ul>
-          </li>
-          <li><a href="contact.html">Contact</a></li>
-        </ul>
-        <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
-      </nav>
-
-      <a class="btn-getstarted" href="get-a-quote.html">Get a Quote</a>
-
-    </div>
-  </header>
-
-  <main class="main">
-
-    <!-- Page Title -->
-    <div class="page-title dark-background" data-aos="fade" style="background-image: url(assets/img/page-title-bg.jpg);">
-      <div class="container position-relative">
-        <h1>Service Details</h1>
-        <p>Esse dolorum voluptatum ullam est sint nemo et est ipsa porro placeat quibusdam quia assumenda numquam molestias.</p>
-        <nav class="breadcrumbs">
-          <ol>
-            <li><a href="index.html">Home</a></li>
-            <li class="current">Service Details</li>
-          </ol>
+        <nav id="navmenu" class="navmenu">
+          <ul>
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="services.html" class="active">Services</a></li>
+            <li><a href="about.html">À propos</a></li>
+            <li><a href="contact.html">Contactez-nous</a></li>
+          </ul>
+          <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
         </nav>
+
+        <a
+          class="btn-getstarted"
+          href="https://wa.me/2290197081009?text=Bonjour%2C%20je%20souhaite%20discuter%20de%20vos%20services."
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Discuter avec nous sur WhatsApp"
+          ><i class="bi bi-whatsapp" aria-hidden="true"></i> WhatsApp</a
+        >
       </div>
-    </div><!-- End Page Title -->
+    </header>
 
-    <!-- Service Details Section -->
-    <section id="service-details" class="service-details section">
+    <main class="main">
+      <div
+        class="page-title dark-background"
+        data-aos="fade"
+        style="background-image: url(assets/img/page-title-bg.png)"
+      >
+        <div class="container position-relative">
+          <h1 id="page-title-heading">Détails de nos produits</h1>
+          <p>
+            Découvrez nos matériaux de construction, leurs différents types et
+            les formats disponibles.
+          </p>
+          <nav class="breadcrumbs" aria-label="Fil d’Ariane">
+            <ol>
+              <li><a href="index.html">Accueil</a></li>
+              <li class="current" id="breadcrumb-current">
+                Détails des produits
+              </li>
+            </ol>
+          </nav>
+        </div>
+      </div>
 
-      <div class="container">
+      <section id="service-details" class="service-details section">
+        <div class="container">
+          <div class="row gy-4">
+            <aside class="col-lg-4" data-aos="fade-up" data-aos-delay="100">
+              <div
+                class="services-list"
+                id="services-menu"
+                aria-label="Liste des produits"
+              >
+                <a href="service-details.html?item=ciment" data-item="ciment"
+                  >Ciment (Gros &amp; Détail)</a
+                >
+                <a
+                  href="service-details.html?item=fer-a-beton"
+                  data-item="fer-a-beton"
+                  >Fer à béton</a
+                >
+                <a
+                  href="service-details.html?item=bois-de-teck"
+                  data-item="bois-de-teck"
+                  >Bois de teck</a
+                >
+                <a href="service-details.html?item=toles" data-item="toles"
+                  >Tôles de toiture</a
+                >
+                <a
+                  href="service-details.html?item=clous-fixation"
+                  data-item="clous-fixation"
+                  >Clous et accessoires de fixation</a
+                >
+                <a
+                  href="service-details.html?item=fil-galvanise"
+                  data-item="fil-galvanise"
+                  >Fil de fer galvanisé</a
+                >
+              </div>
 
-        <div class="row gy-4">
+              <h4>Besoin d'un devis ou d'une livraison ?</h4>
+              <p id="service-sidebar-note">
+                Contactez-nous pour connaître la disponibilité en stock, les
+                formats disponibles et les tarifs de gros ou de détail à Cotonou
+                et environs.
+              </p>
+            </aside>
 
-          <div class="col-lg-4" data-aos="fade-up" data-aos-delay="100">
-            <div class="services-list">
-              <a href="#" class="active">Web Design</a>
-              <a href="#">Software Development</a>
-              <a href="#">Product Management</a>
-              <a href="#">Graphic Design</a>
-              <a href="#">Marketing</a>
+            <div class="col-lg-8" data-aos="fade-up" data-aos-delay="200">
+              <div class="product-detail-label">PRODUIT SÉLECTIONNÉ</div>
+              <h3 id="detail-title">Ciment (Gros &amp; Détail)</h3>
+              <p id="detail-description"></p>
+
+              <h5 class="product-type-heading">
+                Choisissez un type ou un format
+              </h5>
+              <p class="product-type-hint">
+                Cliquez sur une option pour afficher sa photo et ses
+                caractéristiques.
+              </p>
+              <div
+                id="product-types"
+                class="product-types"
+                aria-label="Types et formats disponibles"
+              ></div>
+
+              <img
+                id="detail-img"
+                src="assets/img/service-1.jpeg"
+                alt="Produit sélectionné"
+                class="img-fluid services-img mb-3"
+              />
+              <h4 id="selected-type-title" class="mt-3">Format standard</h4>
+              <p id="selected-type-description"></p>
+
+              <h5>Caractéristiques / Formats disponibles</h5>
+              <ul id="detail-variants"></ul>
+
+              <div class="mt-4">
+                <a
+                  id="detail-whatsapp-btn"
+                  href="https://wa.me/2290197081009"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn-getstarted d-inline-flex align-items-center gap-2"
+                >
+                  <i class="bi bi-whatsapp" aria-hidden="true"></i>
+                  <span>Demander un devis sur WhatsApp</span>
+                </a>
+              </div>
             </div>
+          </div>
+        </div>
+      </section>
+    </main>
 
-            <h4>Enim qui eos rerum in delectus</h4>
-            <p>Nam voluptatem quasi numquam quas fugiat ex temporibus quo est. Quia aut quam quod facere ut non occaecati ut aut. Nesciunt mollitia illum tempore corrupti sed eum reiciendis. Maxime modi rerum.</p>
+    <footer id="footer" class="footer dark-background">
+      <div class="container footer-top">
+        <div class="row gy-4">
+          <div class="col-lg-5 col-md-12 footer-about">
+            <a href="index.html" class="logo d-flex align-items-center">
+              <span class="sitename">Dieu Fera Quincaillerie</span>
+            </a>
+            <p>
+              Votre partenaire de confiance pour l'achat en gros et au détail de
+              matériaux de construction au Bénin. Nous fournissons ciment, fer à
+              béton, bois de teck et articles de quincaillerie générale pour vos
+              chantiers.
+            </p>
+            <div class="social-links d-flex mt-4">
+              <a href="#"><i class="bi bi-twitter-x"></i></a>
+              <a href="#"><i class="bi bi-facebook"></i></a>
+              <a href="#"><i class="bi bi-instagram"></i></a>
+              <a href="#"><i class="bi bi-linkedin"></i></a>
+            </div>
           </div>
 
-          <div class="col-lg-8" data-aos="fade-up" data-aos-delay="200">
-            <img src="assets/img/services.jpg" alt="" class="img-fluid services-img">
-            <h3>Temporibus et in vero dicta aut eius lidero plastis trand lined voluptas dolorem ut voluptas</h3>
-            <p>
-              Blanditiis voluptate odit ex error ea sed officiis deserunt. Cupiditate non consequatur et doloremque consequuntur. Accusantium labore reprehenderit error temporibus saepe perferendis fuga doloribus vero. Qui omnis quo sit. Dolorem architecto eum et quos deleniti officia qui.
-            </p>
+          <div class="col-lg-2 col-6 footer-links">
+            <h4>Liens utiles</h4>
             <ul>
-              <li><i class="bi bi-check-circle"></i> <span>Aut eum totam accusantium voluptatem.</span></li>
-              <li><i class="bi bi-check-circle"></i> <span>Assumenda et porro nisi nihil nesciunt voluptatibus.</span></li>
-              <li><i class="bi bi-check-circle"></i> <span>Ullamco laboris nisi ut aliquip ex ea</span></li>
+              <li><a href="index.html">Accueil</a></li>
+              <li><a href="about.html">À propos</a></li>
+              <li><a href="services.html">Produits & Services</a></li>
+              <li><a href="contact.html">Contact</a></li>
+              <li><a href="#">Mentions légales</a></li>
             </ul>
-            <p>
-              Est reprehenderit voluptatem necessitatibus asperiores neque sed ea illo. Deleniti quam sequi optio iste veniam repellat odit. Aut pariatur itaque nesciunt fuga.
-            </p>
-            <p>
-              Sunt rem odit accusantium omnis perspiciatis officia. Laboriosam aut consequuntur recusandae mollitia doloremque est architecto cupiditate ullam. Quia est ut occaecati fuga. Distinctio ex repellendus eveniet velit sint quia sapiente cumque. Et ipsa perferendis ut nihil. Laboriosam vel voluptates tenetur nostrum. Eaque iusto cupiditate et totam et quia dolorum in. Sunt molestiae ipsum at consequatur vero. Architecto ut pariatur autem ad non cumque nesciunt qui maxime. Sunt eum quia impedit dolore alias explicabo ea.
-            </p>
           </div>
 
-        </div>
+          <div class="col-lg-2 col-6 footer-links">
+            <h4>Nos produits</h4>
+            <ul>
+              <li><a href="services.html">Ciment (Gros & Détail)</a></li>
+              <li><a href="services.html">Fer à béton</a></li>
+              <li><a href="services.html">Bois de teck</a></li>
+              <li><a href="services.html">Quincaillerie générale</a></li>
+              <li><a href="services.html">Livraison sur chantier</a></li>
+            </ul>
+          </div>
 
-      </div>
-
-    </section><!-- /Service Details Section -->
-
-  </main>
-
-  <footer id="footer" class="footer dark-background">
-
-    <div class="container footer-top">
-      <div class="row gy-4">
-        <div class="col-lg-5 col-md-12 footer-about">
-          <a href="index.html" class="logo d-flex align-items-center">
-            <span class="sitename">Logis</span>
-          </a>
-          <p>Cras fermentum odio eu feugiat lide par naso tierra. Justo eget nada terra videa magna derita valies darta donna mare fermentum iaculis eu non diam phasellus.</p>
-          <div class="social-links d-flex mt-4">
-            <a href=""><i class="bi bi-twitter-x"></i></a>
-            <a href=""><i class="bi bi-facebook"></i></a>
-            <a href=""><i class="bi bi-instagram"></i></a>
-            <a href=""><i class="bi bi-linkedin"></i></a>
+          <div
+            class="col-lg-3 col-md-12 footer-contact text-center text-md-start"
+          >
+            <h4>Contactez-nous</h4>
+            <p>Cotonou, Bénin</p>
+            <p class="mt-4">
+              <strong>Téléphone :</strong> <span>+229 01 66 23 53 53</span>
+            </p>
+            <p>
+              <strong>Email :</strong>
+              <span> contact@dieuferaquincaillerie.bj</span>
+            </p>
           </div>
         </div>
-
-        <div class="col-lg-2 col-6 footer-links">
-          <h4>Useful Links</h4>
-          <ul>
-            <li><a href="#">Home</a></li>
-            <li><a href="#">About us</a></li>
-            <li><a href="#">Services</a></li>
-            <li><a href="#">Terms of service</a></li>
-            <li><a href="#">Privacy policy</a></li>
-          </ul>
-        </div>
-
-        <div class="col-lg-2 col-6 footer-links">
-          <h4>Our Services</h4>
-          <ul>
-            <li><a href="#">Web Design</a></li>
-            <li><a href="#">Web Development</a></li>
-            <li><a href="#">Product Management</a></li>
-            <li><a href="#">Marketing</a></li>
-            <li><a href="#">Graphic Design</a></li>
-          </ul>
-        </div>
-
-        <div class="col-lg-3 col-md-12 footer-contact text-center text-md-start">
-          <h4>Contact Us</h4>
-          <p>A108 Adam Street</p>
-          <p>New York, NY 535022</p>
-          <p>United States</p>
-          <p class="mt-4"><strong>Phone:</strong> <span>+1 5589 55488 55</span></p>
-          <p><strong>Email:</strong> <span>info@example.com</span></p>
-        </div>
-
       </div>
-    </div>
 
-    <div class="container copyright text-center mt-4">
-      <p>© <span>Copyright</span> <strong class="px-1 sitename">Logis</strong> <span>All Rights Reserved</span></p>
-      <div class="credits">
-        <!-- All the links in the footer should remain intact. -->
-        <!-- You can delete the links only if you've purchased the pro version. -->
-        <!-- Licensing information: https://bootstrapmade.com/license/ -->
-        <!-- Purchase the pro version with working PHP/AJAX contact form: [buy-url] -->
-        Designed by <a href="https://bootstrapmade.com/">BootstrapMade</a> & <a href="https://foliopage.com">FolioPage</a>
-      </div>
-    </div>
+      <!-- <div class="container copyright text-center mt-4">
+        <p>
+          © <span>Copyright</span>
+          <strong class="px-1 sitename">Dieu Fera Quincaillerie</strong>
+          <span>Tous droits réservés</span>
+        </p>
+        <div class="credits">
+          Designed by
+          <a href="#">Prince</a> &amp;
+          <a href="https://foliopage.com">FolioPage</a>
+        </div>
+      </div> -->
+    </footer>
 
-  </footer>
+    <a
+      href="#"
+      id="scroll-top"
+      class="scroll-top d-flex align-items-center justify-content-center"
+      aria-label="Retour en haut"
+      ><i class="bi bi-arrow-up-short"></i
+    ></a>
+    <div id="preloader"></div>
 
-  <!-- Scroll Top -->
-  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+    <script>
+      (() => {
+        "use strict";
 
-  <!-- Preloader -->
-  <div id="preloader"></div>
+        /*
+          Chaque produit possède plusieurs options cliquables.
+          Pour chaque option, renseignez une image dédiée dans assets/img/produits/.
+          Si une image dédiée n'existe pas encore, l'image principale du produit sert de secours.
+        */
+        const CATALOG = {
+          ciment: {
+            title: "Ciment (Gros & Détail)",
+            image: "assets/img/service-1.jpeg",
+            alt: "Sacs de ciment pour travaux de construction",
+            description:
+              "Approvisionnement en ciment pour fondations, poteaux, dalles et enduits, disponible à l'unité ou en grande quantité pour les chantiers.",
+            options: [
+              {
+                id: "ciment-50kg",
+                title: "Sac de ciment 50 kg",
+                image: "assets/img/produits/ciment-sac-50kg.jpg",
+                description:
+                  "Sac de ciment destiné aux travaux courants de maçonnerie et de construction.",
+                details: [
+                  "Conditionnement : sac de 50 kg",
+                  "Vente à l'unité ou par lot",
+                  "Adapté aux travaux de maçonnerie, fondations et dalles",
+                ],
+              },
+              {
+                id: "ciment-gros",
+                title: "Commande en gros",
+                image: "assets/img/produits/ciment-gros.jpg",
+                description:
+                  "Approvisionnement en quantité pour les entreprises, revendeurs et grands chantiers.",
+                details: [
+                  "Commande par lots ou palettes selon disponibilité",
+                  "Quantités adaptées aux besoins du chantier",
+                  "Tarifs de gros sur demande",
+                ],
+              },
+              {
+                id: "ciment-chantier",
+                title: "Ciment pour chantier",
+                image: "assets/img/produits/ciment-chantier.jpg",
+                description:
+                  "Ciment destiné aux différentes étapes des travaux de construction.",
+                details: [
+                  "Pour fondations et maçonnerie",
+                  "Pour poteaux, poutres et dalles selon les spécifications du projet",
+                  "Conseil sur les quantités à prévoir",
+                ],
+              },
+            ],
+          },
+          "fer-a-beton": {
+            title: "Fer à béton",
+            image: "assets/img/service-2.jpg",
+            alt: "Barres de fer à béton de différents diamètres",
+            description:
+              "Barres d'armature utilisées pour renforcer les ouvrages en béton : semelles, poteaux, chaînages, poutres et dalles.",
+            options: [
+              {
+                id: "ha6",
+                title: "Fer HA 6",
+                image: "assets/img/produits/fer-ha6.jpg",
+                description:
+                  "Fer à béton de petit diamètre pour les armatures et travaux adaptés à ses caractéristiques.",
+                details: [
+                  "Diamètre nominal : 6 mm",
+                  "Vente à la barre ou selon conditionnement disponible",
+                  "Utilisation selon les indications du plan de ferraillage",
+                ],
+              },
+              {
+                id: "ha8",
+                title: "Fer HA 8",
+                image: "assets/img/produits/fer-ha8.jpg",
+                description:
+                  "Barre d'armature de 8 mm pour différents travaux de ferraillage.",
+                details: [
+                  "Diamètre nominal : 8 mm",
+                  "Disponible à la barre ou par botte selon stock",
+                  "Choix selon les besoins de l'ouvrage",
+                ],
+              },
+              {
+                id: "ha10",
+                title: "Fer HA 10",
+                image: "assets/img/produits/fer-ha10.jpg",
+                description:
+                  "Fer à béton de 10 mm destiné aux ouvrages nécessitant ce diamètre d'armature.",
+                details: [
+                  "Diamètre nominal : 10 mm",
+                  "Vente à la barre ou par botte",
+                  "Utilisation suivant le plan de structure",
+                ],
+              },
+              {
+                id: "ha12",
+                title: "Fer HA 12",
+                image: "assets/img/produits/fer-ha12.jpg",
+                description:
+                  "Barre d'armature de 12 mm pour les travaux de béton armé.",
+                details: [
+                  "Diamètre nominal : 12 mm",
+                  "Disponible selon stock",
+                  "Vente au détail et en quantité",
+                ],
+              },
+              {
+                id: "ha14",
+                title: "Fer HA 14",
+                image: "assets/img/produits/fer-ha14.jpg",
+                description:
+                  "Fer à béton de 14 mm pour les ouvrages dont le dimensionnement prévoit ce diamètre.",
+                details: [
+                  "Diamètre nominal : 14 mm",
+                  "Vente à la barre ou par botte selon disponibilité",
+                  "Autres diamètres sur demande",
+                ],
+              },
+              {
+                id: "fer-autres",
+                title: "Autres diamètres",
+                image: "assets/img/produits/fer-autres-diametres.jpg",
+                description:
+                  "D'autres diamètres peuvent être proposés en fonction du stock et des besoins de votre chantier.",
+                details: [
+                  "Diamètres disponibles à confirmer",
+                  "Commande en gros possible",
+                  "Demandez la disponibilité et le tarif",
+                ],
+              },
+            ],
+          },
+          "bois-de-teck": {
+            title: "Bois de teck",
+            image: "assets/img/service-3.jpg",
+            alt: "Bois de teck pour coffrage, charpente et menuiserie",
+            description:
+              "Bois de teck proposé pour différents travaux de construction, de coffrage, de charpente et de menuiserie.",
+            options: [
+              {
+                id: "teck-planches",
+                title: "Planches de teck",
+                image: "assets/img/produits/teck-planches.jpg",
+                description:
+                  "Planches de teck pour les travaux de menuiserie et les usages de chantier adaptés.",
+                details: [
+                  "Différentes dimensions selon disponibilité",
+                  "Vente au détail ou en quantité",
+                  "Dimensions à confirmer avant commande",
+                ],
+              },
+              {
+                id: "teck-chevrons",
+                title: "Chevrons",
+                image: "assets/img/produits/teck-chevrons.jpg",
+                description:
+                  "Chevrons en bois pour les structures et travaux de charpente.",
+                details: [
+                  "Sections et longueurs selon disponibilité",
+                  "Pour charpente et structures légères",
+                  "Commande en quantité possible",
+                ],
+              },
+              {
+                id: "teck-madriers",
+                title: "Madriers",
+                image: "assets/img/produits/teck-madriers.jpg",
+                description:
+                  "Madriers pour les travaux nécessitant des pièces de bois de section importante.",
+                details: [
+                  "Plusieurs dimensions selon stock",
+                  "Pour coffrage et travaux de construction adaptés",
+                  "Tarif selon dimensions et quantité",
+                ],
+              },
+            ],
+          },
+          toles: {
+            title: "Tôles de toiture",
+            image: "assets/img/service-4.jpeg",
+            alt: "Tôles de toiture pour maisons et hangars",
+            description:
+              "Solutions de couverture pour habitations, boutiques, entrepôts et hangars, avec différents profils, épaisseurs et formats selon disponibilité.",
+            options: [
+              {
+                id: "tole-ondulee",
+                title: "Tôle ondulée",
+                image: "assets/img/produits/tole-ondulee.jpg",
+                description:
+                  "Tôle profilée ondulée pour différents projets de couverture.",
+                details: [
+                  "Différentes longueurs selon disponibilité",
+                  "Épaisseurs à confirmer",
+                  "Accessoires de pose disponibles selon stock",
+                ],
+              },
+              {
+                id: "tole-bac",
+                title: "Tôle bac",
+                image: "assets/img/produits/tole-bac.jpg",
+                description:
+                  "Tôle de profil bac pour les projets de toiture et de couverture.",
+                details: [
+                  "Différents profils et longueurs",
+                  "Épaisseurs selon disponibilité",
+                  "Devis selon dimensions et quantité",
+                ],
+              },
+              {
+                id: "tole-accessoires",
+                title: "Accessoires de toiture",
+                image: "assets/img/produits/accessoires-toiture.jpg",
+                description:
+                  "Accessoires utiles pour compléter les travaux de pose et de finition de toiture.",
+                details: [
+                  "Accessoires selon disponibilité",
+                  "Conseil sur les éléments nécessaires à la pose",
+                  "Vente au détail et en quantité",
+                ],
+              },
+            ],
+          },
+          "clous-fixation": {
+            title: "Clous et accessoires de fixation",
+            image: "assets/img/service-5.jpg",
+            alt: "Clous et accessoires de fixation pour construction",
+            description:
+              "Gamme de pointes et fixations pour la menuiserie, le coffrage bois et les travaux d'assemblage sur chantier.",
+            options: [
+              {
+                id: "clous-ordinaires",
+                title: "Pointes ordinaires",
+                image: "assets/img/produits/clous-ordinaires.jpg",
+                description:
+                  "Pointes destinées aux travaux courants de fixation et d'assemblage.",
+                details: [
+                  "Différentes longueurs selon disponibilité",
+                  "Vente au détail ou par conditionnement",
+                  "Pour les usages adaptés au support",
+                ],
+              },
+              {
+                id: "clous-charpente",
+                title: "Pointes de charpente",
+                image: "assets/img/produits/clous-charpente.jpg",
+                description:
+                  "Pointes pour les travaux de charpente et d'assemblage de pièces en bois.",
+                details: [
+                  "Différentes dimensions selon stock",
+                  "Conditionnement selon disponibilité",
+                  "Demandez conseil pour choisir la dimension",
+                ],
+              },
+              {
+                id: "accessoires-fixation",
+                title: "Accessoires de fixation",
+                image: "assets/img/produits/accessoires-fixation.jpg",
+                description:
+                  "Accessoires de fixation pour compléter vos travaux de construction et de menuiserie.",
+                details: [
+                  "Articles disponibles selon arrivage",
+                  "Vente au détail et en gros",
+                  "Disponibilité à confirmer",
+                ],
+              },
+            ],
+          },
+          "fil-galvanise": {
+            title: "Fil de fer galvanisé",
+            image: "assets/img/service-6.jpeg",
+            alt: "Fil de fer galvanisé et attaches de chantier",
+            description:
+              "Fil galvanisé résistant à la corrosion pour la ligature d'armatures, les attaches de chantier et les travaux généraux.",
+            options: [
+              {
+                id: "fil-galvanise-fin",
+                title: "Fil galvanisé fin",
+                image: "assets/img/produits/fil-galvanise-fin.jpg",
+                description:
+                  "Fil galvanisé de petit calibre pour les travaux de ligature et d'attache adaptés.",
+                details: [
+                  "Calibres disponibles à confirmer",
+                  "Différents conditionnements selon stock",
+                  "Vente au détail et en gros",
+                ],
+              },
+              {
+                id: "fil-galvanise-standard",
+                title: "Fil galvanisé standard",
+                image: "assets/img/produits/fil-galvanise-standard.jpg",
+                description:
+                  "Fil galvanisé polyvalent pour les attaches et travaux courants de chantier.",
+                details: [
+                  "Différents calibres selon disponibilité",
+                  "Résistance accrue à l'humidité et à l'oxydation",
+                  "Conditionnement selon arrivage",
+                ],
+              },
+              {
+                id: "fil-galvanise-rouleau",
+                title: "Rouleau de fil galvanisé",
+                image: "assets/img/produits/fil-galvanise-rouleau.jpg",
+                description:
+                  "Fil galvanisé conditionné en rouleau pour faciliter le stockage et l'utilisation sur chantier.",
+                details: [
+                  "Poids et longueur selon conditionnement disponible",
+                  "Adapté aux travaux de ligature et d'attache",
+                  "Disponible en gros et au détail",
+                ],
+              },
+            ],
+          },
+        };
 
-  <!-- Vendor JS Files -->
-  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-  <script src="assets/vendor/php-email-form/validate.js"></script>
-  <script src="assets/vendor/aos/aos.js"></script>
-  <script src="assets/vendor/purecounter/purecounter_vanilla.js"></script>
-  <script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
-  <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
+        const WHATSAPP_NUMBER = "2290197081009";
+        const elements = {
+          pageTitle: document.getElementById("page-title-heading"),
+          breadcrumb: document.getElementById("breadcrumb-current"),
+          title: document.getElementById("detail-title"),
+          description: document.getElementById("detail-description"),
+          types: document.getElementById("product-types"),
+          image: document.getElementById("detail-img"),
+          selectedTitle: document.getElementById("selected-type-title"),
+          selectedDescription: document.getElementById(
+            "selected-type-description",
+          ),
+          variants: document.getElementById("detail-variants"),
+          whatsapp: document.getElementById("detail-whatsapp-btn"),
+        };
 
-  <!-- Main JS File -->
-  <script src="assets/js/main.js"></script>
+        const params = new URLSearchParams(window.location.search);
+        const requestedItem = params.get("item");
+        const productKey = Object.prototype.hasOwnProperty.call(
+          CATALOG,
+          requestedItem,
+        )
+          ? requestedItem
+          : "ciment";
+        const product = CATALOG[productKey];
+        let selectedOptionIndex = 0;
 
-</body>
+        document.title = `${product.title} - Dieu Fera Quincaillerie`;
+        elements.pageTitle.textContent = product.title;
+        elements.breadcrumb.textContent = product.title;
+        elements.title.textContent = product.title;
+        elements.description.textContent = product.description;
+        elements.image.src = product.image;
+        elements.image.alt = product.alt;
 
+        function updateWhatsApp(option) {
+          const message = `Bonjour Dieu Fera Quincaillerie, je souhaite obtenir un devis pour : ${product.title} - ${option.title}. Merci de m'indiquer le prix et la disponibilité.`;
+          elements.whatsapp.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+        }
+
+        function displayOption(index) {
+          const option = product.options[index];
+          if (!option) return;
+          selectedOptionIndex = index;
+
+          elements.types
+            .querySelectorAll(".product-type-btn")
+            .forEach((button, buttonIndex) => {
+              const isActive = buttonIndex === index;
+              button.classList.toggle("active", isActive);
+              button.setAttribute("aria-pressed", String(isActive));
+            });
+
+          // L'image principale est remplacée par celle du type sélectionné.
+          elements.image.onerror = () => {
+            elements.image.onerror = null;
+            elements.image.src = product.image;
+          };
+          elements.image.src = option.image || product.image;
+          elements.image.alt = `${option.title} - ${product.title}`;
+          elements.selectedTitle.textContent = option.title;
+          elements.selectedDescription.textContent = option.description;
+
+          elements.variants.replaceChildren();
+          option.details.forEach((detail) => {
+            const li = document.createElement("li");
+            const icon = document.createElement("i");
+            const text = document.createElement("span");
+            icon.className = "bi bi-check-circle-fill";
+            icon.setAttribute("aria-hidden", "true");
+            text.textContent = detail;
+            li.append(icon, text);
+            elements.variants.appendChild(li);
+          });
+
+          updateWhatsApp(option);
+        }
+
+        function renderOptions() {
+          elements.types.replaceChildren();
+          product.options.forEach((option, index) => {
+            const button = document.createElement("button");
+            const icon = document.createElement("i");
+            const label = document.createElement("span");
+            button.type = "button";
+            button.className = "product-type-btn";
+            button.setAttribute("aria-pressed", "false");
+            icon.className = "bi bi-box-seam";
+            icon.setAttribute("aria-hidden", "true");
+            label.textContent = option.title;
+            button.append(icon, label);
+            button.addEventListener("click", () => displayOption(index));
+            elements.types.appendChild(button);
+          });
+          displayOption(selectedOptionIndex);
+        }
+
+        document
+          .querySelectorAll("#services-menu a[data-item]")
+          .forEach((link) => {
+            const isActive = link.dataset.item === productKey;
+            link.classList.toggle("active", isActive);
+            if (isActive) link.setAttribute("aria-current", "page");
+            else link.removeAttribute("aria-current");
+          });
+
+        renderOptions();
+      })();
+    </script>
+
+    <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/vendor/php-email-form/validate.js"></script>
+    <script src="assets/vendor/aos/aos.js"></script>
+    <script src="assets/vendor/purecounter/purecounter_vanilla.js"></script>
+    <script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
+    <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
+    <script src="assets/js/main.js"></script>
+  </body>
 </html>
